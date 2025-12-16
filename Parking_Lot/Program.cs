@@ -1,24 +1,29 @@
-﻿using Parking_Lot.Enums;
-using Parking_Lot.Interfaces;
-using Parking_Lot.Services;
+﻿using ParkingLot.Core.Enums;
+using ParkingLot.Core.Interfaces;
+using ParkingLot.Core.Services;
+using ParkingLot.Core.Utils;
 
-namespace Parking_Lot
+namespace ParkingLot.App
 {
 	internal class Program
-	{
-		static void Main(string[] args)
+	{ 
+		static void Main(string[] args) 
+		// Issue : without public keyword how , main method is accessible directly ?
+		// Reason: In C#, the Main method can be declared as private, protected, internal, or public.
+				// The runtime does not require the Main method to be public; it can access it regardless of its access modifier.
 		{
 			List<IVehicle> vehicles = new List<IVehicle>();
-			Console.WriteLine("Welcome to the Parking Lot Management System \n");
+			Console.WriteLine("\t********** Welcome to Parking Lot Management System **********\n");
 			// Add your parking lot Vehicles and here 
-			Console.Write("Enter Number of Two-Wheeler Vehicles to Park : ");
+			Console.Write("Enter Number of Two - Wheeler Vehicles to Park : ");
 			int twoWheelerCount = Convert.ToInt32(Console.ReadLine());
-			Console.Write("Enter Number of Four-Wheeler Vehicles to Park : ");
+			Console.Write("Enter Number of Four - Wheeler Vehicles to Park : ");
 			int fourWheelerCount = Convert.ToInt32(Console.ReadLine());
 			Console.Write("Enter Number of Heavy Vehicles to Park : ");
 			int heavyVehicleCount = Convert.ToInt32(Console.ReadLine());
-			// initialize the parking lot with vehicles
-			VehicleServices vehicleServices = new VehicleServices();
+			// create vehicle service object
+			VehicleServices vehicleServices = new VehicleServices(); 
+			// initialize the parking lot with vehicles 
 			vehicleServices.AddVehicleToParkingLot(twoWheelerCount, fourWheelerCount, heavyVehicleCount, vehicles);
 			int totalVehicles = twoWheelerCount + fourWheelerCount + heavyVehicleCount;
 			// calculate the parked vehicles in parking lot
@@ -32,40 +37,13 @@ namespace Parking_Lot
 				Console.WriteLine($"Available Slots In Parking Lot : {numberOfAvailableSlotsInParkingLot} \n");
 				Console.WriteLine($" 1. {Menu.TwoWheeler}");
 				Console.WriteLine($" 2. {Menu.FourWheeler}");
-				Console.WriteLine($" 3 . {Menu.HeavyVehicle}");
+				Console.WriteLine($" 3. {Menu.HeavyVehicle}");
 				Console.WriteLine($" 4. {Menu.UnParkVehicle}");
-				Console.WriteLine($" 5 . {Menu.Exit}");
-				Console.Write("Enter Your Choice to Park :");
+				Console.WriteLine($" 5. {Menu.Exit}");
+				Console.Write("Enter Your Choice to Park : ");
 				choice = Convert.ToInt32(Console.ReadLine());
-				switch (choice)
-				{
-					case 1:
-						// Parking the two - wheeler vehicle and giving the ticket or message if not possible 
-						vehicleServices.ParkVehicle(vehicles, VehicleTypes.TwoWheeler);
-						break;
-
-					case 2:
-						// Parking the three - wheeler vehicle and giving the ticket or message if not possible
-						vehicleServices.ParkVehicle(vehicles, VehicleTypes.FourWheeler);
-						break;
-
-					case 3:
-						// Parking the four - wheeler vehicle and giving the ticket or message if not possible
-						vehicleServices.ParkVehicle(vehicles, VehicleTypes.HeavyVehicle);
-						break;
-
-					case 4:
-						// handle the un parking the vehicle
-						vehicleServices.UnParkVehicle(vehicles);
-						break;
-
-					case 5:
-						Console.WriteLine("Exiting The Program");
-						break;
-					default:
-						Console.WriteLine("Invalid Case");
-						break;
-				}
+				// using the Choice extentions
+				choice.ProcessChoice(vehicles);
 			}
 			while (choice != 5);
 		}

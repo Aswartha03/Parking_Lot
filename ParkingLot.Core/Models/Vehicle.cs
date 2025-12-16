@@ -1,7 +1,7 @@
-﻿using Parking_Lot.Enums;
-using Parking_Lot.Interfaces;
+﻿using ParkingLot.Core.Enums;
+using ParkingLot.Core.Interfaces;
 
-namespace Parking_Lot.Models
+namespace ParkingLot.Core.Models
 {
     public class Vehicle : IVehicle
     {

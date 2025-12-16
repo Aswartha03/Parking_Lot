@@ -1,8 +1,8 @@
-﻿using Parking_Lot.Enums;
-using Parking_Lot.Interfaces;
-using Parking_Lot.Models;
+﻿using ParkingLot.Core.Enums;
+using ParkingLot.Core.Interfaces;
+using ParkingLot.Core.Models;
 
-namespace Parking_Lot.Services
+namespace ParkingLot.Core.Services
 {
     public class VehicleServices  : IVehicleService
     {
@@ -13,11 +13,11 @@ namespace Parking_Lot.Services
 			return total;
 		}
 		// Method to add vehicles to the parking lot
-		public  void AddVehicleToParkingLot(int towWheelers, int fourWheelers, int heavyVehicles, List<IVehicle> vehicles)
+		public  void AddVehicleToParkingLot(int twoWheelers, int fourWheelers, int heavyVehicles, List<IVehicle> vehicles)
 		{
 			int vehicleNumber = 1;
 			// Adding Two-Wheeler Vehicles
-			while (vehicleNumber <= towWheelers)
+			while (vehicleNumber <= twoWheelers)
 			{
 				IVehicle twoWheeler = new Vehicle(VehicleTypes.TwoWheeler, vehicleNumber);
 				vehicles.Add(twoWheeler);
@@ -41,11 +41,11 @@ namespace Parking_Lot.Services
 			}
 		}
 
-		// Method to park a vehicle in the parking lot
+		// Method to park a vehicle in the parking lot 
 		public  void ParkVehicle(List<IVehicle> vehicles, VehicleTypes type)
 		{
 			for (int i = 0; i < vehicles.Count; i++)
-			{
+			{ 
 				IVehicle vehicle = vehicles[i];
 				if (!vehicle.IsVehicleParked && vehicle.VehicleType == type)
 				{
@@ -75,7 +75,7 @@ namespace Parking_Lot.Services
 				if (i + 1 == vehicleSlotNumber && vehicle.IsVehicleParked)
 				{
 					vehicle.IsVehicleParked =false;
-					Console.WriteLine($"{vehicle.VehicleType} Vehicle  with {vehicle.VehicleNumber} vehicle number is Unparked");
+					Console.WriteLine($"{vehicle.VehicleType} Vehicle  with vehicle number {vehicle.VehicleNumber} is Unparked");
 					return;
 				}
 			}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ParkingLot.Core/ParkingLot.Core.csproj" Id="1c590879-a2c6-4958-aaa0-1a1a6de0893e" />
+  <Project Path="Parking_Lot/ParkingLot.App.csproj" />
+</Solution>

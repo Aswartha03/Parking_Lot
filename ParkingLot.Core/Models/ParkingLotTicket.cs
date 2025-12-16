@@ -1,6 +1,6 @@
 ﻿
 
-namespace Parking_Lot.Models
+namespace ParkingLot.Core.Models
 {
     public class ParkingLotTicket
     {  

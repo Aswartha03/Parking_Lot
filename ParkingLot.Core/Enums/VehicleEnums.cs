@@ -1,14 +1,15 @@
 ﻿
 using System.ComponentModel;
 
-namespace Parking_Lot.Enums
+namespace ParkingLot.Core.Enums
 {
     public enum VehicleTypes
     {
-        [Description("Two Wheeler")]
+		// Description attribute :  to provide a human - readable string for the enum value
+		[Description("Two Wheeler")]
         TwoWheeler,
 
-        [Description("Four Wheeler")]
+        [Description("Four Wheeler")] 
         FourWheeler,
 
         [Description("Heavy Vehicle")]
@@ -18,7 +19,7 @@ namespace Parking_Lot.Enums
     public enum VehicleStatus
     {
         [Description("Parked")]
-        Parked,
+		Parked,
 
         [Description("Not Parked")]
         NotParked

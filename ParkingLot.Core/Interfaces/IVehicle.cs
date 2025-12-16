@@ -1,8 +1,8 @@
 ﻿
 
-using Parking_Lot.Enums;
+using ParkingLot.Core.Enums;
 
-namespace Parking_Lot.Interfaces
+namespace ParkingLot.Core.Interfaces
 {
     public interface IVehicle
     {
